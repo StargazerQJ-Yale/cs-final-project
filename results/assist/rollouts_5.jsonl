@@ -1,0 +1,238 @@
+{"episode": 20, "step": 54, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 20, "step": 122, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": true, "success_at_start": false, "robot_steps": 5}
+{"episode": 26, "step": 41, "instruction": "put the bowl on the stove", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 26, "step": 124, "instruction": "open the middle drawer of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": true, "success_at_start": false, "robot_steps": 4}
+{"episode": 42, "step": 14, "instruction": "put the bowl on the plate", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 42, "step": 68, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 42, "step": 11, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 90, "step": 14, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 90, "step": 56, "instruction": "put the bowl on the stove", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 90, "step": 126, "instruction": "put the bowl on top of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 111, "step": 25, "instruction": "put the bowl on the stove", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 111, "step": 74, "instruction": "put the bowl on the stove", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 111, "step": 10, "instruction": "put the cream cheese in the bowl", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 118, "step": 38, "instruction": "put the wine bottle on top of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 118, "step": 90, "instruction": "put the bowl on the stove", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 182, "step": 45, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 182, "step": 121, "instruction": "open the middle drawer of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": true, "success_at_start": false, "robot_steps": 14}
+{"episode": 220, "step": 69, "instruction": "open the middle drawer of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 220, "step": 7, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 293, "step": 20, "instruction": "open the middle drawer of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 293, "step": 78, "instruction": "put the bowl on the plate", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 293, "step": 176, "instruction": "put the bowl on the plate", "true_task": "open the middle drawer of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 346, "step": 52, "instruction": "open the middle drawer of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": true, "success_at_start": false, "robot_steps": 64}
+{"episode": 346, "step": 116, "instruction": "open the middle drawer of the cabinet", "true_task": "open the middle drawer of the cabinet", "success": true, "success_at_start": false, "robot_steps": 1}
+{"episode": 3, "step": 18, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 3, "step": 88, "instruction": "push the plate to the front of the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 3, "step": 15, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 4, "step": 65, "instruction": "push the plate to the front of the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 4, "step": 174, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 83, "step": 40, "instruction": "put the bowl on the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 83, "step": 139, "instruction": "put the bowl on the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 144, "step": 20, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 155}
+{"episode": 144, "step": 101, "instruction": "push the plate to the front of the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 144, "step": 12, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 160}
+{"episode": 181, "step": 18, "instruction": "put the bowl on top of the cabinet", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 181, "step": 110, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 49}
+{"episode": 181, "step": 1, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 164}
+{"episode": 215, "step": 71, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 104}
+{"episode": 215, "step": 160, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 2}
+{"episode": 248, "step": 55, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 146}
+{"episode": 248, "step": 147, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 315, "step": 69, "instruction": "put the bowl on the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 315, "step": 156, "instruction": "put the bowl on the stove", "true_task": "open the top drawer and put the bowl inside", "success": true, "success_at_start": false, "robot_steps": 2}
+{"episode": 332, "step": 50, "instruction": "put the bowl on the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 332, "step": 176, "instruction": "put the bowl on the stove", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 358, "step": 58, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 358, "step": 155, "instruction": "open the top drawer and put the bowl inside", "true_task": "open the top drawer and put the bowl inside", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 7, "step": 49, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 7, "step": 111, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 1}
+{"episode": 41, "step": 43, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 41, "step": 114, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 127, "step": 66, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 62}
+{"episode": 127, "step": 27, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 109}
+{"episode": 156, "step": 44, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 219}
+{"episode": 156, "step": 154, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 156, "step": 18, "instruction": "put the bowl on top of the cabinet", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 224, "step": 94, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 87}
+{"episode": 224, "step": 15, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 131}
+{"episode": 301, "step": 36, "instruction": "put the bowl on top of the cabinet", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 301, "step": 125, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 306, "step": 28, "instruction": "put the wine bottle on the rack", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 306, "step": 128, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 2}
+{"episode": 354, "step": 16, "instruction": "open the top drawer and put the bowl inside", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 354, "step": 98, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 53}
+{"episode": 354, "step": 1, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 130}
+{"episode": 373, "step": 22, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 373, "step": 108, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 373, "step": 28, "instruction": "push the plate to the front of the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 382, "step": 52, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 382, "step": 140, "instruction": "put the bowl on the stove", "true_task": "push the plate to the front of the stove", "success": true, "success_at_start": false, "robot_steps": 138}
+{"episode": 69, "step": 9, "instruction": "turn on the stove", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 69, "step": 46, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 69, "step": 83, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the plate", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 153, "step": 9, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 153, "step": 35, "instruction": "put the cream cheese in the bowl", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 153, "step": 79, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 242, "step": 18, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 242, "step": 55, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 242, "step": 23, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 247, "step": 18, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": false, "robot_steps": 56}
+{"episode": 247, "step": 54, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 247, "step": 17, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 260, "step": 32, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 260, "step": 75, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 260, "step": 48, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 263, "step": 36, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 263, "step": 81, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 300, "step": 10, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": false, "robot_steps": 66}
+{"episode": 300, "step": 48, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 300, "step": 86, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the plate", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 337, "step": 9, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": false, "robot_steps": 63}
+{"episode": 337, "step": 36, "instruction": "put the cream cheese in the bowl", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 337, "step": 71, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the plate", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 348, "step": 17, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": false, "robot_steps": 59}
+{"episode": 348, "step": 44, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 348, "step": 78, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 422, "step": 28, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the plate", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 422, "step": 64, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the plate", "success": true, "success_at_start": false, "robot_steps": 3}
+{"episode": 16, "step": 42, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 16, "step": 13, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 151, "step": 32, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 151, "step": 74, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": true, "success_at_start": false, "robot_steps": 3}
+{"episode": 171, "step": 10, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 171, "step": 50, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 178, "step": 11, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": true, "success_at_start": false, "robot_steps": 80}
+{"episode": 178, "step": 56, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 233, "step": 32, "instruction": "put the bowl on the plate", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 233, "step": 96, "instruction": "put the cream cheese in the bowl", "true_task": "put the bowl on the stove", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 258, "step": 30, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 258, "step": 89, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 270, "step": 9, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 270, "step": 46, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 313, "step": 29, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": true, "success_at_start": false, "robot_steps": 57}
+{"episode": 313, "step": 58, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 313, "step": 4, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 361, "step": 12, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 361, "step": 80, "instruction": "put the bowl on the stove", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 426, "step": 10, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 426, "step": 48, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 23, "step": 22, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 23, "step": 66, "instruction": "put the bowl on the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 23, "step": 5, "instruction": "put the wine bottle on the rack", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 65, "step": 48, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 69}
+{"episode": 122, "step": 10, "instruction": "put the cream cheese in the bowl", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 122, "step": 38, "instruction": "put the bowl on the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 122, "step": 86, "instruction": "put the bowl on the stove", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 142, "step": 71, "instruction": "put the bowl on the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 194, "step": 9, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 194, "step": 82, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 211, "step": 9, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 75}
+{"episode": 211, "step": 45, "instruction": "put the bowl on the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 211, "step": 48, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 80}
+{"episode": 281, "step": 36, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 45}
+{"episode": 281, "step": 16, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 323, "step": 21, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 65}
+{"episode": 323, "step": 95, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 3}
+{"episode": 327, "step": 37, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 92}
+{"episode": 327, "step": 98, "instruction": "put the bowl on top of the cabinet", "true_task": "put the bowl on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 12}
+{"episode": 345, "step": 20, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 345, "step": 18, "instruction": "push the plate to the front of the stove", "true_task": "put the bowl on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 12, "step": 27, "instruction": "push the plate to the front of the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 12, "step": 94, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": false, "robot_steps": 21}
+{"episode": 12, "step": 11, "instruction": "turn on the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 85, "step": 9, "instruction": "push the plate to the front of the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 85, "step": 54, "instruction": "put the bowl on top of the cabinet", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": false, "robot_steps": 17}
+{"episode": 85, "step": 6, "instruction": "push the plate to the front of the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 161, "step": 54, "instruction": "put the bowl on the plate", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 161, "step": 29, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 231, "step": 57, "instruction": "put the bowl on the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 231, "step": 14, "instruction": "turn on the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 265, "step": 21, "instruction": "push the plate to the front of the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 265, "step": 73, "instruction": "put the bowl on the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 278, "step": 19, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": false, "robot_steps": 63}
+{"episode": 278, "step": 58, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 278, "step": 1, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": false, "robot_steps": 116}
+{"episode": 298, "step": 22, "instruction": "put the bowl on the plate", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 298, "step": 78, "instruction": "put the bowl on the stove", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 319, "step": 39, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 319, "step": 88, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 408, "step": 22, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": false, "robot_steps": 68}
+{"episode": 408, "step": 100, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 418, "step": 44, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 418, "step": 98, "instruction": "put the cream cheese in the bowl", "true_task": "put the cream cheese in the bowl", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 2, "step": 30, "instruction": "put the bowl on top of the cabinet", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 2, "step": 105, "instruction": "put the bowl on top of the cabinet", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 28, "step": 34, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 117}
+{"episode": 28, "step": 85, "instruction": "put the bowl on top of the cabinet", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 28, "step": 73, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 62}
+{"episode": 49, "step": 47, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 130}
+{"episode": 49, "step": 125, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 124, "step": 41, "instruction": "put the bowl on the plate", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 124, "step": 122, "instruction": "put the bowl on the stove", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 124, "step": 10, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 200, "step": 52, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 116}
+{"episode": 200, "step": 120, "instruction": "put the bowl on top of the cabinet", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 5}
+{"episode": 216, "step": 34, "instruction": "put the cream cheese in the bowl", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 216, "step": 102, "instruction": "put the bowl on the stove", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 216, "step": 2, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 244, "step": 45, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 131}
+{"episode": 244, "step": 104, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 244, "step": 25, "instruction": "put the bowl on the plate", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 246, "step": 73, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 68}
+{"episode": 246, "step": 164, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 2}
+{"episode": 292, "step": 46, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 168}
+{"episode": 292, "step": 106, "instruction": "put the bowl on the stove", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 419, "step": 35, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": true, "success_at_start": false, "robot_steps": 125}
+{"episode": 419, "step": 121, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 419, "step": 31, "instruction": "put the bowl on the stove", "true_task": "put the wine bottle on the rack", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 6, "step": 9, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 6, "step": 45, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 88}
+{"episode": 6, "step": 19, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 89, "step": 28, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 89, "step": 64, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 133, "step": 31, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 133, "step": 71, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 133, "step": 15, "instruction": "push the plate to the front of the stove", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 164, "step": 37, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 164, "step": 86, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 2}
+{"episode": 164, "step": 16, "instruction": "put the bowl on the plate", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 167, "step": 40, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 53}
+{"episode": 167, "step": 80, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 4}
+{"episode": 256, "step": 36, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 256, "step": 72, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 256, "step": 5, "instruction": "push the plate to the front of the stove", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 277, "step": 10, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 277, "step": 42, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 277, "step": 94, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 303, "step": 10, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 82}
+{"episode": 303, "step": 50, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 303, "step": 11, "instruction": "open the middle drawer of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 318, "step": 24, "instruction": "push the plate to the front of the stove", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 318, "step": 73, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 318, "step": 1, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": true, "success_at_start": false, "robot_steps": 89}
+{"episode": 416, "step": 23, "instruction": "open the top drawer and put the bowl inside", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 416, "step": 68, "instruction": "put the wine bottle on top of the cabinet", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 416, "step": 52, "instruction": "put the wine bottle on the rack", "true_task": "put the wine bottle on top of the cabinet", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 56, "step": 20, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 74}
+{"episode": 56, "step": 70, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 20}
+{"episode": 56, "step": 4, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 61, "step": 51, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 24}
+{"episode": 61, "step": 6, "instruction": "put the bowl on the stove", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 71, "step": 28, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 54}
+{"episode": 71, "step": 74, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 7}
+{"episode": 249, "step": 9, "instruction": "put the cream cheese in the bowl", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 249, "step": 55, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 16}
+{"episode": 249, "step": 1, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 68}
+{"episode": 261, "step": 40, "instruction": "put the bowl on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 231}
+{"episode": 261, "step": 1, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 82}
+{"episode": 321, "step": 18, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 321, "step": 64, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 350, "step": 18, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 350, "step": 64, "instruction": "open the middle drawer of the cabinet", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 36}
+{"episode": 357, "step": 35, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 357, "step": 79, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": true, "success_at_start": true, "robot_steps": 0}
+{"episode": 367, "step": 18, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 54}
+{"episode": 367, "step": 62, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 12}
+{"episode": 420, "step": 48, "instruction": "put the bowl on the plate", "true_task": "turn on the stove", "success": false, "success_at_start": false, "robot_steps": 300}
+{"episode": 420, "step": 8, "instruction": "turn on the stove", "true_task": "turn on the stove", "success": true, "success_at_start": false, "robot_steps": 59}

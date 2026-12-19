@@ -1,0 +1,13 @@
+# Large or regenerable (see README): data, per-demo scores, checkpoints
+data/*
+!data/processed/
+data/processed/*
+!data/processed/ft_split*.json
+results/*/
+!results/assist/
+*.npz
+*.zip
+*.started
+.venv/
+__pycache__/
+logs/

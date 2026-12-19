@@ -1,0 +1,7 @@
+  step  eps    tau  ll@tau=1   ll@tau final acc
+   200   20   1.16   -23.751  -23.588      1.00
+   400   20   1.27   -24.107  -23.729      1.00
+   600   20   1.42   -24.989  -24.181      1.00
+   800   20   1.52   -25.338  -24.115      1.00
+  1000   20   1.69   -26.517  -24.683      1.00
+best checkpoint: step 200 (tau-fitted true-task log-lik -23.588 nats/step)

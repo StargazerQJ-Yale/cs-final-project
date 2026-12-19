@@ -1,0 +1,677 @@
+[
+ {
+  "model": "base",
+  "cond": "commit0.9",
+  "n": 100,
+  "success": 0.13,
+  "human_frac": 0.06386141034003978,
+  "inferred_correct": 0.14,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "commit0.99",
+  "n": 100,
+  "success": 0.1,
+  "human_frac": 0.13999070635570685,
+  "inferred_correct": 0.12,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "commitcal0.9",
+  "n": 100,
+  "success": 1.0,
+  "human_frac": 1.0,
+  "inferred_correct": NaN,
+  "never_confident": 1.0
+ },
+ {
+  "model": "base",
+  "cond": "commitcal0.99",
+  "n": 100,
+  "success": 1.0,
+  "human_frac": 1.0,
+  "inferred_correct": NaN,
+  "never_confident": 1.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.1",
+  "n": 100,
+  "success": 0.1,
+  "human_frac": 0.10014884173696936,
+  "inferred_correct": 0.11,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.2",
+  "n": 100,
+  "success": 0.1,
+  "human_frac": 0.19949847552692243,
+  "inferred_correct": 0.1,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.3",
+  "n": 100,
+  "success": 0.09,
+  "human_frac": 0.30039236629255134,
+  "inferred_correct": 0.1,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.4",
+  "n": 100,
+  "success": 0.1,
+  "human_frac": 0.4000352807920558,
+  "inferred_correct": 0.13,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.5",
+  "n": 100,
+  "success": 0.07,
+  "human_frac": 0.5003877179048488,
+  "inferred_correct": 0.13,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.6",
+  "n": 100,
+  "success": 0.04,
+  "human_frac": 0.5999647192079441,
+  "inferred_correct": 0.18,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.7",
+  "n": 100,
+  "success": 0.16,
+  "human_frac": 0.6992276604060343,
+  "inferred_correct": 0.17,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.8",
+  "n": 100,
+  "success": 0.54,
+  "human_frac": 0.8005015244730777,
+  "inferred_correct": 0.16,
+  "never_confident": 0.0
+ },
+ {
+  "model": "base",
+  "cond": "fixed0.9",
+  "n": 100,
+  "success": 0.88,
+  "human_frac": 0.9001134845056217,
+  "inferred_correct": 0.14,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "commit0.9",
+  "n": 100,
+  "success": 0.59,
+  "human_frac": 0.036996768079053825,
+  "inferred_correct": 0.67,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "commit0.99",
+  "n": 100,
+  "success": 0.64,
+  "human_frac": 0.061191865816636264,
+  "inferred_correct": 0.73,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "commitcal0.9",
+  "n": 100,
+  "success": 0.79,
+  "human_frac": 0.12475484857907729,
+  "inferred_correct": 0.93,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "commitcal0.99",
+  "n": 100,
+  "success": 0.75,
+  "human_frac": 0.18526576267255024,
+  "inferred_correct": 0.96,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.1",
+  "n": 100,
+  "success": 0.59,
+  "human_frac": 0.10014884173696936,
+  "inferred_correct": 0.82,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.2",
+  "n": 100,
+  "success": 0.68,
+  "human_frac": 0.19949847552692243,
+  "inferred_correct": 0.9,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.3",
+  "n": 100,
+  "success": 0.61,
+  "human_frac": 0.30039236629255134,
+  "inferred_correct": 0.9,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.4",
+  "n": 100,
+  "success": 0.57,
+  "human_frac": 0.4000352807920558,
+  "inferred_correct": 0.91,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.5",
+  "n": 100,
+  "success": 0.59,
+  "human_frac": 0.5003877179048488,
+  "inferred_correct": 0.94,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.6",
+  "n": 100,
+  "success": 0.41,
+  "human_frac": 0.5999647192079441,
+  "inferred_correct": 0.97,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.7",
+  "n": 100,
+  "success": 0.4,
+  "human_frac": 0.6992276604060343,
+  "inferred_correct": 0.99,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.8",
+  "n": 100,
+  "success": 0.71,
+  "human_frac": 0.8005015244730777,
+  "inferred_correct": 0.99,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ccot",
+  "cond": "fixed0.9",
+  "n": 100,
+  "success": 0.95,
+  "human_frac": 0.9001134845056217,
+  "inferred_correct": 0.99,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "commit0.9",
+  "n": 100,
+  "success": 0.57,
+  "human_frac": 0.03854411411858333,
+  "inferred_correct": 0.66,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "commit0.99",
+  "n": 100,
+  "success": 0.61,
+  "human_frac": 0.05755249814894044,
+  "inferred_correct": 0.72,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "commitcal0.9",
+  "n": 100,
+  "success": 0.77,
+  "human_frac": 0.18987019956833864,
+  "inferred_correct": 0.96,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "commitcal0.99",
+  "n": 100,
+  "success": 0.66,
+  "human_frac": 0.2727157442131388,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.1",
+  "n": 100,
+  "success": 0.54,
+  "human_frac": 0.10014884173696936,
+  "inferred_correct": 0.76,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.2",
+  "n": 100,
+  "success": 0.64,
+  "human_frac": 0.19949847552692243,
+  "inferred_correct": 0.84,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.3",
+  "n": 100,
+  "success": 0.58,
+  "human_frac": 0.30039236629255134,
+  "inferred_correct": 0.87,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.4",
+  "n": 100,
+  "success": 0.56,
+  "human_frac": 0.4000352807920558,
+  "inferred_correct": 0.88,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.5",
+  "n": 100,
+  "success": 0.57,
+  "human_frac": 0.5003877179048488,
+  "inferred_correct": 0.93,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.6",
+  "n": 100,
+  "success": 0.41,
+  "human_frac": 0.5999647192079441,
+  "inferred_correct": 0.93,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.7",
+  "n": 100,
+  "success": 0.4,
+  "human_frac": 0.6992276604060343,
+  "inferred_correct": 0.99,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.8",
+  "n": 100,
+  "success": 0.7,
+  "human_frac": 0.8005015244730777,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "cgoal",
+  "cond": "fixed0.9",
+  "n": 100,
+  "success": 0.95,
+  "human_frac": 0.9001134845056217,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "commit0.9",
+  "n": 100,
+  "success": 0.89,
+  "human_frac": 0.008917957707707334,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "commit0.99",
+  "n": 100,
+  "success": 0.89,
+  "human_frac": 0.009100152324684559,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "commitcal0.9",
+  "n": 100,
+  "success": 0.89,
+  "human_frac": 0.008917957707707334,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "commitcal0.99",
+  "n": 100,
+  "success": 0.89,
+  "human_frac": 0.009100152324684559,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.1",
+  "n": 100,
+  "success": 0.75,
+  "human_frac": 0.10014884173696936,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.2",
+  "n": 100,
+  "success": 0.77,
+  "human_frac": 0.19949847552692243,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.3",
+  "n": 100,
+  "success": 0.7,
+  "human_frac": 0.30039236629255134,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.4",
+  "n": 100,
+  "success": 0.63,
+  "human_frac": 0.4000352807920558,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.5",
+  "n": 100,
+  "success": 0.61,
+  "human_frac": 0.5003877179048488,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.6",
+  "n": 100,
+  "success": 0.42,
+  "human_frac": 0.5999647192079441,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.7",
+  "n": 100,
+  "success": 0.4,
+  "human_frac": 0.6992276604060343,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.8",
+  "n": 100,
+  "success": 0.7,
+  "human_frac": 0.8005015244730777,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "ft",
+  "cond": "fixed0.9",
+  "n": 100,
+  "success": 0.95,
+  "human_frac": 0.9001134845056217,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.0",
+  "n": 100,
+  "success": 0.82,
+  "human_frac": 0.0,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.1",
+  "n": 100,
+  "success": 0.75,
+  "human_frac": 0.10014884173696936,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.2",
+  "n": 100,
+  "success": 0.77,
+  "human_frac": 0.19949847552692243,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.3",
+  "n": 100,
+  "success": 0.7,
+  "human_frac": 0.30039236629255134,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.4",
+  "n": 100,
+  "success": 0.63,
+  "human_frac": 0.4000352807920558,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.5",
+  "n": 100,
+  "success": 0.61,
+  "human_frac": 0.5003877179048488,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.6",
+  "n": 100,
+  "success": 0.42,
+  "human_frac": 0.5999647192079441,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.7",
+  "n": 100,
+  "success": 0.4,
+  "human_frac": 0.6992276604060343,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.8",
+  "n": 100,
+  "success": 0.7,
+  "human_frac": 0.8005015244730777,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "oracle",
+  "cond": "fixed0.9",
+  "n": 100,
+  "success": 0.95,
+  "human_frac": 0.9001134845056217,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "commit0.9",
+  "n": 100,
+  "success": 0.24,
+  "human_frac": 0.110157324600916,
+  "inferred_correct": 0.3,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "commit0.99",
+  "n": 100,
+  "success": 0.33,
+  "human_frac": 0.21913277892645247,
+  "inferred_correct": 0.47,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "commitcal0.9",
+  "n": 100,
+  "success": 0.49,
+  "human_frac": 0.5886993060636005,
+  "inferred_correct": 1.0,
+  "never_confident": 0.05
+ },
+ {
+  "model": "planner",
+  "cond": "commitcal0.99",
+  "n": 100,
+  "success": 0.67,
+  "human_frac": 0.7427595616274435,
+  "inferred_correct": 1.0,
+  "never_confident": 0.19
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.1",
+  "n": 100,
+  "success": 0.17,
+  "human_frac": 0.10014884173696936,
+  "inferred_correct": 0.25,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.2",
+  "n": 100,
+  "success": 0.26,
+  "human_frac": 0.19949847552692243,
+  "inferred_correct": 0.29,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.3",
+  "n": 100,
+  "success": 0.32,
+  "human_frac": 0.30039236629255134,
+  "inferred_correct": 0.39,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.4",
+  "n": 100,
+  "success": 0.4,
+  "human_frac": 0.4000352807920558,
+  "inferred_correct": 0.56,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.5",
+  "n": 100,
+  "success": 0.5,
+  "human_frac": 0.5003877179048488,
+  "inferred_correct": 0.73,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.6",
+  "n": 100,
+  "success": 0.42,
+  "human_frac": 0.5999647192079441,
+  "inferred_correct": 0.86,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.7",
+  "n": 100,
+  "success": 0.39,
+  "human_frac": 0.6992276604060343,
+  "inferred_correct": 0.92,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.8",
+  "n": 100,
+  "success": 0.71,
+  "human_frac": 0.8005015244730777,
+  "inferred_correct": 0.99,
+  "never_confident": 0.0
+ },
+ {
+  "model": "planner",
+  "cond": "fixed0.9",
+  "n": 100,
+  "success": 0.95,
+  "human_frac": 0.9001134845056217,
+  "inferred_correct": 1.0,
+  "never_confident": 0.0
+ }
+]

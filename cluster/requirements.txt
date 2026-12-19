@@ -1,0 +1,13 @@
+# OpenVLA's pinned versions (github.com/openvla/openvla). torch 2.2 supports up to Hopper (A100, L40S, H100);
+# on Blackwell GPUs install torch>=2.7 with a cu128 wheel instead.
+torch==2.2.0
+torchvision==0.17.0   # matches torch 2.2.0; timm pulls torchvision in, and an unpinned one would upgrade torch
+transformers==4.40.1
+tokenizers==0.19.1
+timm==0.9.10
+accelerate>=0.25
+huggingface_hub
+numpy<2
+pillow
+sentencepiece
+protobuf
