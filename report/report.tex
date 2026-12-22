@@ -43,6 +43,8 @@ OpenVLA (a 7B vision-language-action model), and a small behaviour-cloning (BC) 
   \item In the LIBERO simulator, a robot takes over once the calibrated posterior reaches 0.9. With fine-tuned OpenVLA it
         does so after 12\% of a demo, and the task gets done 79\% of the time. With the planner it waits for 59\% of the
         demo and succeeds 49\% of the time. Mid-task handovers fail even when the robot is told the true task.
+  \item Training a fine-tune longer makes it a better policy (task success from 13\% to 73\%) but a worse observer: it
+        explains human actions less well and identifies the task later.
 \end{itemize}
 Predicting how people move and inferring what they want are different abilities. A learned model's motion prediction
 partly carries over to new scenes; its goal inference does not, and the instruction text did not make up for missing
@@ -161,24 +163,32 @@ The planner assumes the operator heads for the next waypoint of the task, with a
 near the waypoint.
 \begin{itemize}
   \item \textbf{Phases.} Each task is a hand-written sequence of 2--4 phases, such as ``reach the bowl'', then ``carry
-        it to the plate''. A phase ends at a scene event: an object moves 1\,cm, a drawer opens 12\,cm, or the knob
-        turns 0.05\,rad. In LIVING\_ROOM\_SCENE2 the event is a 2\,cm lift, because tall boxes settle by more than 1\,cm
-        in the first steps.
+        it to the plate''. A phase ends at a scene event: an object or a drawer moves 1\,cm, a drawer is 12\,cm open, or
+        the knob turns 0.05\,rad. In LIVING\_ROOM\_SCENE2 the event is a 2\,cm lift, because tall boxes settle by more
+        than 1\,cm in the first steps. Under each candidate task, the observer reads the active phase off these events
+        in the observed scene.
   \item \textbf{Waypoints.} A phase's waypoint is the mean end-effector position at its ending event over the training
-        demos, relative to its object's starting position.
+        demos; for the last phase, at the end of the demo. It is stored relative to the starting position of the object
+        the phase is about, or in world coordinates for a fixed target such as the stove or a drawer.
   \item \textbf{Direction.} The direction $\hat a$ of the translation follows a von Mises--Fisher distribution around the
         direction $\mu_g(s)$ to the waypoint, mixed with a uniform lapse:
         \begin{equation}
           P(\hat a \mid s, g) = \frac{\epsilon}{4\pi} + (1-\epsilon)\,\mathrm{vMF}\big(\hat a;\, \mu_g(s),\, \kappa(d)\big),
           \qquad \kappa(d) = \beta\,\frac{d}{d + d_0},
         \end{equation}
-        where $d$ is the distance to the waypoint.
+        where $d$ is the distance to the waypoint. This is the Boltzmann-rational choice from class: the vMF density is
+        proportional to $\exp(\kappa \cos\theta)$, where $\theta$ is the angle between the move and the direction to the
+        waypoint and $\kappa$ acts as the rationality parameter. Far from the waypoint $\kappa$ approaches $\beta$; near
+        it $\kappa$ falls toward 0, since ``toward the waypoint'' is no longer well defined. Steps without translation
+        contribute only the gripper term.
   \item \textbf{Gripper.} Each phase says whether the gripper should be open, closed, closing within $r$ of the
         waypoint, or opening within $r$. A matching command has probability $1 - \epsilon_g$.
 \end{itemize}
-Parameters are fitted by maximum likelihood (Nelder--Mead) on the training demos under the true task: $\beta = 3.40$,
-$d_0 = 7.7$\,cm, $\epsilon \approx 0$, $r = 3$\,cm, $\epsilon_g = 0.11$. Across the five folds, $\beta$ is 3.30--3.43 and
-$d_0$ is 7.5--8.0\,cm. Rotation is ignored.
+$\beta$, $d_0$ and $\epsilon$ are fitted by maximum likelihood (Nelder--Mead) on the training demos under the true
+task; $r$ is chosen by grid search, and $\epsilon_g$ is then its maximum-likelihood value, the training mismatch rate.
+The fits are $\beta = 3.40$, $d_0 = 7.7$\,cm, $\epsilon \approx 0$, $r = 3$\,cm and $\epsilon_g = 0.11$. Across the
+five folds, $\beta$ is 3.30--3.43 and $d_0$ is 7.5--8.0\,cm. Rotation is ignored, and speed enters only the log
+evidence (Section~\ref{sec:evidence}).
 
 \subsection{OpenVLA action likelihood}
 
@@ -243,6 +253,7 @@ Two temperatures are fitted on non-test demos only.
 \end{itemize}
 
 \subsection{Log evidence in a shared action space}
+\label{sec:evidence}
 
 Log evidence asks how probable a model makes the demo it watched, with the task unknown:
 \begin{equation}
@@ -261,7 +272,7 @@ and off-the-shelf OpenVLA rarely gets there (Figure~\ref{fig:posterior}, Table~\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\linewidth]{posterior_true_task.png}
+\includegraphics{posterior_true_task.pdf}
 \caption{Mean posterior on the true task over the 100 LIBERO-Goal test demos, against the fraction of the demo observed.
 Fine-tuned OpenVLA (C1, C2) and BC pass 0.8 within the first 15\% of a demo; the planner climbs steadily until about
 80\%. A was trained on these demos; B is off the shelf.}
@@ -378,8 +389,8 @@ demos (Figure~\ref{fig:transfer}, Table~\ref{tab:transfer}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{transfer_libero90.png}
-\caption{Final accuracy (left) and log evidence of the human translations above a uniform guess (right), on the
+\includegraphics{transfer_libero90.pdf}
+\caption{(a) Final accuracy and (b) log evidence of the human translations above a uniform guess, on the
 LIBERO-Goal test demos and three LIBERO-90 scenes. Dotted segments: chance. OpenVLA C1 and C2 have no LIBERO-90 data;
 the planner and BC use each scene's training demos.}
 \label{fig:transfer}
@@ -452,9 +463,9 @@ not run in the simulator. Its calibrated commit point (0.95 accuracy after 20\% 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{assist_success.png}
+\includegraphics{assist_success.pdf}
 \caption{Task success in the LIBERO simulator against the share of the demo the human did first (100 test demos, 3,327
-rollouts). Left: the robot takes over at a fixed point. Right: it takes over once the calibrated posterior reaches 0.9
+rollouts). (a) The robot takes over at a fixed point. (b) It takes over once the calibrated posterior reaches 0.9
 (first point) or 0.99 (second point). After a handover, OpenVLA-A finishes with the inferred instruction; a demo the
 robot never takes over counts as done by the human.}
 \label{fig:assist}
@@ -499,6 +510,66 @@ wrong task: the planner succeeds 24\% of the time and C2 59\%.
 point. From 40\% of the demo on, its success is within 0.06 of the oracle's. The planner matches the oracle only from
 60\% on, once it is right in 86\% of demos or more. B stays near 10\% until 70\% of the demo. At 80\% it succeeds 54\% of
 the time while right only 16\% of the time: late in a demo there is little left to do, whatever the instruction.
+
+% ======================================================================
+\section{Results: does a better policy infer goals better?}
+\label{sec:policy}
+
+No. Across training checkpoints the two abilities trade off: the longer a fine-tune trains, the better it executes
+tasks and the worse it models the human (Figure~\ref{fig:policy}, Table~\ref{tab:policy}).
+
+\paragraph{Setup.} We ran eight checkpoints of our fine-tunes as policies: C1 after 200, 1,000, 3,000, 6,000 and 10,000
+steps, and C2 after 500, 3,000 and 9,000. Each starts from the initial state of each of the 100 test demos with the
+true instruction, as in OpenVLA's standard LIBERO evaluation (800 rollouts). The same checkpoints score the same demos
+for inference, each with $\tau$ and $\lambda$ fitted on its own validation scores.
+
+\begin{figure}[t]
+\centering
+\includegraphics{policy_vs_inference.pdf}
+\caption{Task success against (a) goal inference and (b) motion prediction for eight checkpoints of C1 and C2,
+labelled by training step, and (c) per task, pooled over the eight. Task success: 100 rollouts per checkpoint from
+the test demos' initial states. Inference: the same 100 demos.}
+\label{fig:policy}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Task success and inference per checkpoint. Identification: mean share of the demo until the calibrated
+$P(\text{true task})$ stays $\geq 0.9$. Final accuracy is 0.99--1.00 for every checkpoint.}
+\label{tab:policy}
+\begin{tabular}{lcccc}
+\toprule
+Checkpoint & Task success & Identification & True-task log-lik (nats/step) & $\tau$ \\
+\midrule
+C1, step 200    & 0.13 & 0.17 & $-12.22$ & 1.16 \\
+C1, step 1,000  & 0.12 & 0.23 & $-12.49$ & 1.75 \\
+C1, step 3,000  & 0.64 & 0.26 & $-12.92$ & 2.77 \\
+C1, step 6,000  & 0.64 & 0.28 & $-13.15$ & 4.37 \\
+C1, step 10,000 & 0.73 & 0.27 & $-13.23$ & 5.43 \\
+C2, step 500    & 0.16 & 0.17 & $-12.32$ & 1.12 \\
+C2, step 3,000  & 0.30 & 0.19 & $-12.43$ & 1.64 \\
+C2, step 9,000  & 0.60 & 0.29 & $-12.85$ & 2.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Training buys execution and costs inference.} C1's task success rises from 13\% at 200 steps to 73\% at
+10,000, and C2's from 16\% to 60\%; A, trained longer on every demo, reaches 82\%. Over the same steps the true-task
+log-likelihood of the human's actions falls by up to 1.0 nats per step, identification slows from 17\% of a demo to
+27--29\%, and the fitted $\tau$ grows from about 1.1 to 5.4: the model becomes sharper than the human. Across the eight
+checkpoints, Spearman's $\rho$ between task success and log-likelihood is $-0.85$ ($p = 0.01$), and between task
+success and identification time $+0.67$ ($p = 0.07$). A policy gains by committing to one way of doing the task; an
+observer gains by spreading probability over the ways people actually do it. The checkpoints we chose for inference
+(C1 at 1,000 steps, C2 at 3,000) are weak policies, at 12\% and 30\%, which is why the assistance experiment executes
+with A.
+
+\paragraph{Per task, the two do not line up either.} Pooled over checkpoints, the tasks the policies execute well are
+not the ones they identify early (Spearman $\rho = +0.43$, $p = 0.21$, 10 tasks). Identification is slowest for the
+three bowl tasks that start by grasping the same bowl (43--54\% of a demo), where the paths only separate once the bowl
+is carried. Execution is worst for the two drawer tasks (17--21\%), which are identified within 7--8\% of a demo.
+
+The eight checkpoints come from two training runs, so they are not independent, and each success rate rests on 100
+rollouts (standard error up to 5 points).
 
 % ======================================================================
 \section{Discussion}
@@ -642,6 +713,8 @@ BC baseline & \code{src/bc.py} & TensorFlow 2.15 on a laptop CPU, under a minute
 Metrics & \code{src/evaluate.py}, \code{src/folds.py} & Posterior, identification, decisions, calibration, log
   evidence \\
 Assistance & \code{src/assist.py}, \code{src/assist\_sim.py} & 3,327 rollouts, about 50\,s each, on 10 GPUs \\
+Policy vs inference & \code{src/policy\_corr.py}, \code{cluster/eval\_policy.slurm} & 800 rollouts with
+  \code{src/assist\_sim.py}, 4 GPUs per checkpoint \\
 LIBERO-90 & \code{src/regen\_libero90.py}, \code{src/prepare\_libero90.py} & Re-render, drop failed replays, 10 test
   demos per task \\
 Figures & \code{src/figures.py} & \\

@@ -1,6 +1,9 @@
 """Figures for the report, from results/metrics*.json (src/evaluate.py) and results/assist/summary.json.
 
-  python src/figures.py --metrics results/metrics_test.json --assist results/assist/summary.json --out figures \
+Drawn at the size they are printed (6.5 in text width) in the report's font (Computer Modern), saved as PDF and PNG.
+cmr10 maps | < > _ " to other glyphs: keep them out of figure text, or write them in $math$.
+
+  python src/figures.py --metrics results/metrics_test_bc.json --assist results/assist/summary.json --out figures \
       --l90 "results/metrics_libero90_*_bc.json"
 """
 import argparse
@@ -15,45 +18,48 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-# Fixed color per model (validated categorical order, adjacent pairs), never re-assigned when a model is absent
-MODELS = {  # metrics key -> (label, color)
-    "planner": ("Planner", "#257de0"),
-    "ft_tau1": ("OpenVLA-A (memorized)", "#f47230"),
-    "base_taufit": ("OpenVLA-B (zero-shot)", "#00b894"),
-    "cgoal_taufit": ("OpenVLA-C1 (Goal only)", "#f2a600"),
-    "ccot_taufit": ("OpenVLA-C2 (co-trained)", "#ee7fac"),
-    "bc_taufit": ("BC baseline (demos only)", "#6e56cf"),
+WIDTH = 6.5  # report text width, inches
+INK, MUTED = "#111417", "#6B7278"
+# One color per model in every figure. Checked for color-blind separation (OKLab dE >= 10.6 for every pair, Machado
+# protan/deutan/tritan); the closest pair (A vs C2) is also told apart by A's dashed line.
+MODELS = {  # metrics key -> (label, color, line style)
+    "planner": ("Planner", "#C0504D", "-"),
+    "ft_tau1": ("OpenVLA-A (memorized)", "#2F5597", "--"),
+    "base_taufit": ("OpenVLA-B (zero-shot)", "#9AA2A9", "-"),
+    "cgoal_taufit": ("OpenVLA-C1 (Goal only)", "#E07B39", "-"),
+    "ccot_taufit": ("OpenVLA-C2 (co-trained)", "#3978B8", "-"),
+    "bc_taufit": ("BC (demos only)", INK, "-"),
 }
 SHORT = {"planner": "planner", "ft": "A", "base": "B", "cgoal": "C1", "ccot": "C2", "bc": "BC"}
 ASSIST = {"planner": "planner", "ft": "ft_tau1", "base": "base_taufit", "cgoal": "cgoal_taufit", "ccot": "ccot_taufit"}
-TEXT, TEXT2, GRID = "#191919", "#666666", "#e5e5e5"
+SCENE = {"KITCHEN": "Kitchen", "LIVING_ROOM": "Living room", "STUDY": "Study"}
 
 
-def style(ax, title, xlabel, ylabel):
-    ax.set_title(title, loc="left", fontsize=10, color=TEXT)
-    ax.set_xlabel(xlabel, fontsize=9, color=TEXT2)
-    ax.set_ylabel(ylabel, fontsize=9, color=TEXT2)
-    ax.tick_params(colors=TEXT2, labelsize=8, length=0)
-    ax.grid(True, color=GRID, linewidth=0.6)
-    for s in ax.spines.values():
-        s.set_visible(False)
+def setup():
+    plt.rcParams.update({
+        "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm",
+        "axes.formatter.use_mathtext": True, "axes.unicode_minus": False,
+        "font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+        "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .7,
+        "xtick.major.width": .7, "ytick.major.width": .7, "xtick.major.size": 3, "ytick.major.size": 3,
+        "legend.frameon": False, "legend.handlelength": 1.6, "lines.linewidth": 1.4, "lines.markersize": 4,
+        "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.facecolor": "white"})
 
 
-def end_labels(ax, ends, xpad=0.01, min_gap=0.06):
-    """Direct labels at line ends, nudged apart vertically so they do not collide."""
-    ends = sorted(ends, key=lambda e: e[1])
-    ys = []
-    for _, y, _ in ends:
-        ys.append(max(y, ys[-1] + min_gap) if ys else y)
-    for (x, _, label), y in zip(ends, ys):
-        ax.text(x + xpad, y, label, fontsize=7.5, color=TEXT, va="center")
+def title(ax, text):
+    ax.set_title(text, loc="left", fontsize=9, pad=7)
 
 
 def save(fig, out, name):
-    path = os.path.join(out, name)
-    fig.savefig(path, dpi=200, bbox_inches="tight")
+    for ext, kw in (("pdf", {}), ("png", {"dpi": 220})):
+        fig.savefig(os.path.join(out, f"{name}.{ext}"), **kw)
     plt.close(fig)
-    print("wrote", path)
+    print("wrote", os.path.join(out, name) + ".{pdf,png}")
+
+
+def scene_label(path):
+    s = re.search(r"([A-Z][A-Z_]*)_SCENE(\d+)", os.path.basename(path))
+    return f"{SCENE.get(s.group(1), s.group(1).title())} {s.group(2)}"
 
 
 def main():
@@ -64,65 +70,60 @@ def main():
     ap.add_argument("--l90", help="glob of LIBERO-90 metrics files for the transfer figure (one per scene)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
+    setup()
     m = json.load(open(args.metrics))["models"]
     shown = [k for k in MODELS if k in m]
-    n_eps = m["planner"]["n_episodes"]
 
     # 1. how fast the posterior finds the true task
-    fig, ax = plt.subplots(figsize=(5.2, 3.2))
+    fig, ax = plt.subplots(figsize=(4.3, 2.45))
+    fig.subplots_adjust(left=.12, right=.98, bottom=.17, top=.97)
     fr = np.linspace(0, 1, 101)
-    ends = []
     for k in shown:
-        label, c = MODELS[k]
-        y = np.array(m[k]["p_true_vs_frac"])
-        ax.plot(fr, y, color=c, linewidth=1.5, label=label)
-    ax.axhline(0.1, color=TEXT2, linewidth=0.8, linestyle=":")
-    ax.text(0.01, 0.085, "uniform prior (1/10)", fontsize=7, color=TEXT2, va="top")
-    ax.legend(fontsize=7, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.45))
+        label, c, ls = MODELS[k]
+        ax.plot(fr, m[k]["p_true_vs_frac"], color=c, ls=ls, label=label)
+    ax.axhline(0.1, color=MUTED, lw=.7, ls=":")
+    ax.text(0.995, 0.085, "uniform prior", fontsize=7.5, color=MUTED, ha="right", va="top")
+    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.17))
     ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1.02)
-    style(ax, f"Mean posterior on the true task ({n_eps} held-out demos)", "fraction of the demo observed",
-          "P(true task | actions so far)")
-    save(fig, args.out, "posterior_true_task.png")
+    ax.set_ylim(0, 1.03)
+    ax.set_xlabel("Fraction of the demo observed")
+    ax.set_ylabel("Posterior on the true task")
+    save(fig, args.out, "posterior_true_task")
 
-    # 2. speed vs accuracy of committing to a task
-    fig, ax = plt.subplots(figsize=(5.2, 3.2))
-    ends = []
+    # 2. speed vs accuracy of committing to a task (not in the report)
+    fig, ax = plt.subplots(figsize=(4.3, 2.45))
+    fig.subplots_adjust(left=.12, right=.98, bottom=.17, top=.97)
     for k in shown:
-        label, c = MODELS[k]
+        label, c, ls = MODELS[k]
         dec = m[k].get("calibrated", m[k])["decision"]
-        x, y = [e["mean_frac"] for e in dec], [e["acc"] for e in dec]
-        ax.plot(x, y, color=c, linewidth=1.5, marker="o", markersize=4, label=label)
-    ax.legend(fontsize=7, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.45))
-    ax.set_xlim(0, 1.05)
-    ax.set_ylim(0, 1.02)
-    style(ax, "Committing once the calibrated posterior's max >= threshold (0.5 to 0.999)",
-          "mean fraction of the demo watched (never confident: the whole demo)",
-          "accuracy of the committed task")
-    save(fig, args.out, "decision_speed_accuracy.png")
+        ax.plot([e["mean_frac"] for e in dec], [e["acc"] for e in dec], color=c, ls=ls, marker="o", label=label)
+    ax.legend(loc="lower right")
+    ax.set_xlim(0, 1.03)
+    ax.set_ylim(0, 1.03)
+    ax.set_xlabel("Mean fraction of the demo watched before committing")
+    ax.set_ylabel("Accuracy of the committed task")
+    save(fig, args.out, "decision_speed_accuracy")
 
-    # 3. log evidence per step in OpenVLA's binned translation space
-    rows = [(MODELS["planner"][0], None, MODELS["planner"][1])]
+    # 3. log evidence per step in OpenVLA's binned translation space (not in the report)
+    rows = []
     for k in shown[1:]:
         e = m[k]["evidence"]["translation"]
         rows.append((MODELS[k][0], e["vla_per_step"], MODELS[k][1]))
         planner_ev, uniform = e["planner_per_step"], e["uniform_bins_per_step"]
-    if len(rows) > 1:
-        rows[0] = (rows[0][0], planner_ev, rows[0][2])
-        fig, ax = plt.subplots(figsize=(5.2, 0.5 + 0.45 * len(rows)))
+    if rows:
+        rows.insert(0, (MODELS["planner"][0], planner_ev, MODELS["planner"][1]))
+        fig, ax = plt.subplots(figsize=(4.3, 0.45 + 0.3 * len(rows)))
+        fig.subplots_adjust(left=.36, right=.97, bottom=.62 / (0.45 + 0.3 * len(rows)), top=.97)
         for j, (label, v, c) in enumerate(rows):
-            ax.plot([uniform, v], [j, j], color=GRID, linewidth=1.5, zorder=1)
-            ax.scatter([v], [j], color=c, s=40, zorder=2, edgecolor="white", linewidth=1)
-            ax.text(v + 0.35, j, f"{v:.2f}", fontsize=7.5, color=TEXT, va="center")
-        ax.axvline(uniform, color=TEXT2, linewidth=0.8, linestyle=":")
-        ax.text(uniform + 0.15, -0.45, "uniform over bins", fontsize=7, color=TEXT2)
+            ax.barh(j, v - uniform, left=uniform, height=.55, color=c)
+            ax.text(v + 0.1, j, f"{v:.2f}", fontsize=8, color=INK, va="center")
+        ax.axvline(uniform, color=MUTED, lw=.7, ls=":")
         ax.set_yticks(range(len(rows)), [r[0] for r in rows])
-        ax.set_ylim(-0.6, len(rows) - 0.2)
-        style(ax, "Log evidence of the human translations (nats per step, higher is better)",
-              "log P(translation bin) per step, same steps for every model", "")
-        save(fig, args.out, "log_evidence.png")
+        ax.invert_yaxis()
+        ax.set_xlabel("Log evidence of the human translations (nats/step)")
+        save(fig, args.out, "log_evidence")
 
-    # 4. assistance in simulation: handover at fixed points (left) and when the calibrated posterior is confident (right)
+    # 4. assistance in simulation: handover at fixed points (a) and when the calibrated posterior is confident (b)
     if os.path.exists(args.assist):
         s = {(r["model"], r["cond"]): r for r in json.load(open(args.assist))}
 
@@ -130,66 +131,73 @@ def main():
             return sorted((float(c[5:]), r["success"]) for (n, c), r in s.items() if n == name and c.startswith("fixed"))
 
         oracle = fixed("oracle")
-        models = [(a, *MODELS[k]) for a, k in ASSIST.items() if k in MODELS and fixed(a)]
+        models = [(a, *MODELS[k]) for a, k in ASSIST.items() if fixed(a)]
         # a model that always infers the true task reproduces the oracle's rollouts exactly: one line for all of them
         same = [a for a, *_ in models if [y for _, y in fixed(a)] == [y for x, y in oracle if x > 0]]
-        fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.3), sharey=True)
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(WIDTH, 2.9), sharey=True)
+        fig.subplots_adjust(left=.085, right=.985, bottom=.28, top=.9, wspace=.12)
         for ax in (a1, a2):
-            ax.plot(*zip(*oracle), color=TEXT2, linewidth=1.5, linestyle="--", marker="o", markersize=3,
+            ax.plot(*zip(*oracle), color=INK, lw=1, ls=(0, (4, 2)), marker="o", ms=2.5,
                     label="Oracle (told the task)" + (" = " + ", ".join(SHORT[a] for a in same) if same else ""))
-        for a, label, c in models:
+        for a, label, c, ls in models:
             if a not in same:
-                a1.plot(*zip(*fixed(a)), color=c, linewidth=1.5, marker="o", markersize=4, label=label)
+                a1.plot(*zip(*fixed(a)), color=c, ls=ls, marker="o", label=label)
             pts = [s[(a, f"commitcal{th}")] for th in (0.9, 0.99) if (a, f"commitcal{th}") in s]
             if pts:
-                a2.plot([r["human_frac"] for r in pts], [r["success"] for r in pts], color=c, linewidth=1.5,
-                        marker="o", markersize=5, label=label)
+                a2.plot([r["human_frac"] for r in pts], [r["success"] for r in pts], color=c, ls=ls, marker="o",
+                        ms=4.5, label=label)
                 if pts[-1]["never_confident"] == 1:
                     a2.annotate("never confident:\nthe human does it all", (pts[-1]["human_frac"], pts[-1]["success"]),
-                                xytext=(1.0, 0.22), fontsize=7, color=TEXT2, ha="right",
-                                arrowprops=dict(arrowstyle="-", color=TEXT2, linewidth=0.6))
-        style(a1, "Handover at a fixed point of the demo", "fraction of the demo done by the human",
-              "success rate of the human's task")
-        style(a2, "Handover once calibrated max P >= 0.9, then 0.99", "mean fraction of the demo done by the human", "")
+                                xytext=(0.985, 0.30), fontsize=7.5, color=MUTED, ha="right",
+                                arrowprops=dict(arrowstyle="-", color=MUTED, lw=.6, shrinkB=4))
+        title(a1, "(a) Handover at a fixed point")
+        title(a2, "(b) Handover once the posterior is confident")
+        a1.set_xlabel("Fraction of the demo done by the human")
+        a2.set_xlabel("Mean fraction of the demo done by the human")
+        a1.set_ylabel("Task success")
         for ax in (a1, a2):
-            ax.set_xlim(-0.02, 1.03)
+            ax.set_xlim(-0.03, 1.03)
             ax.set_ylim(0, 1.04)
         handles = {h.get_label(): h for ax in (a1, a2) for h in ax.get_lines()}
-        fig.legend(handles.values(), handles.keys(), loc="lower center", ncol=3, frameon=False, fontsize=7.5,
-                   bbox_to_anchor=(0.5, -0.17))
-        save(fig, args.out, "assist_success.png")
+        fig.legend(handles.values(), handles.keys(), loc="lower center", ncol=3, bbox_to_anchor=(0.53, 0.0),
+                   columnspacing=2.0)
+        save(fig, args.out, "assist_success")
 
     # 5. transfer: the trained LIBERO-Goal tasks vs new LIBERO-90 scenes and instructions
     beds = [("LIBERO-Goal", args.metrics)] + [
-        (re.search(r"[A-Z][A-Z_]*_SCENE\d+", os.path.basename(f)).group(0).replace("_SCENE", "\nSCENE"), f)
-        for f in sorted(glob.glob(args.l90 or ""), key=lambda f: (len(f), f))]
+        (scene_label(f), f) for f in sorted(glob.glob(args.l90 or ""),
+                                            key=lambda f: (scene_label(f).split()[0], int(scene_label(f).split()[-1])))]
     if len(beds) > 1:
-        fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.3))
+        fig, (a1, a2) = plt.subplots(2, 1, figsize=(WIDTH, 3.5), sharex=True)
+        fig.subplots_adjust(left=.085, right=.985, bottom=.07, top=.83, hspace=.32)
         keys = [k for k in ["planner", "base_taufit", "cgoal_taufit", "ccot_taufit", "bc_taufit"]
                 if all(k in json.load(open(f))["models"] for _, f in beds)]
         for j, (_, f) in enumerate(beds):
             r = json.load(open(f))
             mm, G = r["models"], len(r["tasks"])
-            a1.plot([j - 0.3, j + 0.3], [1 / G] * 2, color=TEXT2, linewidth=1, linestyle=":")
+            a1.plot([j - 0.32, j + 0.32], [1 / G] * 2, color=MUTED, lw=.8, ls=":")
             ref = mm["ccot_taufit"]["evidence"]["translation"]
             for q, k in enumerate(keys):
-                x = j + (q - (len(keys) - 1) / 2) * 0.12
+                x = j + (q - (len(keys) - 1) / 2) * 0.13
                 ev = ref["planner_per_step"] if k == "planner" else mm[k]["evidence"]["translation"]["vla_per_step"]
                 for ax, y in ((a1, mm[k]["final_acc"]), (a2, ev - ref["uniform_bins_per_step"])):
-                    ax.scatter([x], [y], color=MODELS[k][1], s=36, edgecolor="white", linewidth=1, zorder=3,
-                               label=MODELS[k][0] if j == 0 else None)
-        g0 = len(json.load(open(beds[0][1]))["tasks"])
-        a1.text(0, 1 / g0 - 0.025, "chance", fontsize=7, color=TEXT2, ha="center", va="top")
-        a2.axhline(0, color=TEXT2, linewidth=0.8, linestyle=":")
+                    ax.plot([x], [y], "o", color=MODELS[k][1], ms=4.5, label=MODELS[k][0] if j == 0 else None)
+        a1.text(1.32, 1 / len(json.load(open(beds[1][1]))["tasks"]) - 0.03, "chance", fontsize=7.5, color=MUTED,
+                ha="right", va="top")
+        a2.axhline(0, color=MUTED, lw=.7, ls=":")
         for ax in (a1, a2):
-            ax.set_xticks(range(len(beds)), [b[0] for b in beds], fontsize=7.5)
-            ax.axvline(0.5, color=GRID, linewidth=1)
+            ax.axvline(0.5, color=MUTED, lw=.6)
+            ax.set_xlim(-0.5, len(beds) - 0.5)
+        a2.set_xticks(range(len(beds)), [b[0] for b in beds])
+        a2.tick_params(axis="x", length=0)
         a1.set_ylim(0, 1.05)
-        style(a1, "Which task? (final accuracy, test demos)", "", "accuracy after the whole demo")
-        style(a2, "How do people move? (log evidence vs uniform)", "", "nats per step above uniform bins")
-        fig.legend(*a1.get_legend_handles_labels(), loc="lower center", ncol=len(keys), frameon=False, fontsize=7.5,
-                   bbox_to_anchor=(0.5, -0.08))
-        save(fig, args.out, "transfer_libero90.png")
+        title(a1, "(a) Which task? Accuracy after the whole demo")
+        title(a2, "(b) How do people move? Log evidence above uniform bins")
+        a1.set_ylabel("Accuracy")
+        a2.set_ylabel("Nats/step")
+        fig.legend(*a1.get_legend_handles_labels(), loc="upper center", ncol=3, bbox_to_anchor=(0.53, 1.0),
+                   handletextpad=.2, columnspacing=2.0)
+        save(fig, args.out, "transfer_libero90")
 
 
 if __name__ == "__main__":

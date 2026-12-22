@@ -5,6 +5,7 @@ data/processed/*
 !data/processed/ft_split*.json
 results/*/
 !results/assist/
+!results/policy_eval/
 *.npz
 *.zip
 *.started

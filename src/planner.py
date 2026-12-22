@@ -88,6 +88,39 @@ PLANS_90 = {
     "LIVING_ROOM_SCENE2": {f"pick up the {o.replace('_', ' ')} and put it in the basket":
                            [(("lift", f"{o}_1", LIFTED), f"{o}_1", "grasp"), (("end",), "basket_1", "release")]
                            for o in ("alphabet_soup", "butter", "milk", "orange_juice", "tomato_sauce")},
+    # bowls 1, 2, 3 are the front, middle and back bowl (LIBERO's bddl goals)
+    "KITCHEN_SCENE2": {
+        "open the top drawer of the cabinet": [(("art", WOOD_TOP, MOVED), None, "open"), (("end",), None, "open")],
+        "put the black bowl at the back on the plate": PICK_PLACE("akita_black_bowl_3", "plate_1"),
+        "put the black bowl at the front on the plate": PICK_PLACE("akita_black_bowl_1", "plate_1"),
+        "put the middle black bowl on the plate": PICK_PLACE("akita_black_bowl_2", "plate_1"),
+        "put the middle black bowl on top of the cabinet": PICK_PLACE("akita_black_bowl_2", None),
+        "stack the black bowl at the front on the black bowl in the middle":
+            PICK_PLACE("akita_black_bowl_1", "akita_black_bowl_2"),
+        "stack the middle black bowl on the back black bowl": PICK_PLACE("akita_black_bowl_2", "akita_black_bowl_3"),
+    },
+    "KITCHEN_SCENE9": {
+        "put the frying pan on the cabinet shelf": PICK_PLACE("chefmate_8_frypan_1", None),
+        "put the frying pan on top of the cabinet": PICK_PLACE("chefmate_8_frypan_1", None),
+        "put the frying pan under the cabinet shelf": PICK_PLACE("chefmate_8_frypan_1", None),
+        "put the white bowl on top of the cabinet": PICK_PLACE("white_bowl_1", None),
+        "turn on the stove": [(("art", "flat_stove_1_button", KNOB_MOVED), None, "grasp"), (("end",), None, "closed")],
+        "turn on the stove and put the frying pan on it": [
+            (("art", "flat_stove_1_button", KNOB_MOVED), None, "grasp"),
+            (("obj", "chefmate_8_frypan_1", MOVED), "chefmate_8_frypan_1", "grasp"), (("end",), None, "release")],
+    },
+    "LIVING_ROOM_SCENE3": {f"pick up the {o.replace('_', ' ')} and put it in the tray":
+                           [(("lift", f"{o}_1", LIFTED), f"{o}_1", "grasp"), (("end",), "wooden_tray_1", "release")]
+                           for o in ("alphabet_soup", "butter", "cream_cheese", "ketchup", "tomato_sauce")},
+    # the caddy is a fixture, so its compartments are world-frame targets
+    "STUDY_SCENE3": {
+        **{f"pick up the book and place it in the {side} compartment of the caddy":
+           [(("lift", "black_book_1", LIFTED), "black_book_1", "grasp"), (("end",), None, "release")]
+           for side in ("front", "left", "right")},
+        **{f"pick up the {name} mug and place it to the right of the caddy":
+           [(("lift", f"{obj}_1", LIFTED), f"{obj}_1", "grasp"), (("end",), None, "release")]
+           for name, obj in (("red", "red_coffee_mug"), ("white", "porcelain_mug"))},
+    },
 }
 
 

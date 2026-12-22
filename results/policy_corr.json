@@ -1,0 +1,144 @@
+{
+ "checkpoints": [
+  {
+   "name": "c1_200",
+   "n": 100,
+   "success": 0.13,
+   "id_cal": 0.1669791898485258,
+   "id_raw": 0.11923938102789038,
+   "final_acc": 1.0,
+   "loglik": -12.2202618373649,
+   "tau": 1.1621811390486683
+  },
+  {
+   "name": "c1_1000",
+   "n": 100,
+   "success": 0.12,
+   "id_cal": 0.22500490263512898,
+   "id_raw": 0.1390509857661189,
+   "final_acc": 1.0,
+   "loglik": -12.493121676102247,
+   "tau": 1.752163978578064
+  },
+  {
+   "name": "c1_3000",
+   "n": 100,
+   "success": 0.64,
+   "id_cal": 0.2558653981297073,
+   "id_raw": 0.14691444284623134,
+   "final_acc": 1.0,
+   "loglik": -12.924826299536798,
+   "tau": 2.765223084701345
+  },
+  {
+   "name": "c1_6000",
+   "n": 100,
+   "success": 0.64,
+   "id_cal": 0.2837740948584381,
+   "id_raw": 0.1498146271188278,
+   "final_acc": 1.0,
+   "loglik": -13.146943086292675,
+   "tau": 4.373153869284468
+  },
+  {
+   "name": "c1_10000",
+   "n": 100,
+   "success": 0.73,
+   "id_cal": 0.27197572570633105,
+   "id_raw": 0.1462482549390454,
+   "final_acc": 1.0,
+   "loglik": -13.233774553954365,
+   "tau": 5.432269116368823
+  },
+  {
+   "name": "c2_500",
+   "n": 100,
+   "success": 0.16,
+   "id_cal": 0.17377701463125791,
+   "id_raw": 0.12469962976171764,
+   "final_acc": 1.0,
+   "loglik": -12.320253527620519,
+   "tau": 1.1167069527553422
+  },
+  {
+   "name": "c2_3000",
+   "n": 100,
+   "success": 0.3,
+   "id_cal": 0.18703342052958047,
+   "id_raw": 0.13219944969101172,
+   "final_acc": 1.0,
+   "loglik": -12.427328604820724,
+   "tau": 1.640900785769444
+  },
+  {
+   "name": "c2_9000",
+   "n": 100,
+   "success": 0.6,
+   "id_cal": 0.28952715156314623,
+   "id_raw": 0.17816670066979218,
+   "final_acc": 0.99,
+   "loglik": -12.850471510979585,
+   "tau": 2.784641634861597
+  }
+ ],
+ "correlations": {
+  "id_cal": {
+   "rho": 0.670670706671425,
+   "p": 0.06869274160505999
+  },
+  "id_raw": {
+   "rho": 0.6347419188140273,
+   "p": 0.09089043638915881
+  },
+  "loglik": {
+   "rho": -0.8503146459584138,
+   "p": 0.007471414639953468
+  },
+  "per_task_id_cal": {
+   "rho": 0.43030303030303024,
+   "p": 0.21449233253280778
+  }
+ },
+ "per_task": {
+  "open the middle drawer of the cabinet": {
+   "success": 0.2125,
+   "id_cal": 0.08122460174100977
+  },
+  "open the top drawer and put the bowl inside": {
+   "success": 0.175,
+   "id_cal": 0.0666080005473961
+  },
+  "push the plate to the front of the stove": {
+   "success": 0.525,
+   "id_cal": 0.09144326138243818
+  },
+  "put the bowl on the plate": {
+   "success": 0.475,
+   "id_cal": 0.5365689746257167
+  },
+  "put the bowl on the stove": {
+   "success": 0.45,
+   "id_cal": 0.4450907425655727
+  },
+  "put the bowl on top of the cabinet": {
+   "success": 0.6125,
+   "id_cal": 0.42977688135372905
+  },
+  "put the cream cheese in the bowl": {
+   "success": 0.4,
+   "id_cal": 0.18624250632989484
+  },
+  "put the wine bottle on the rack": {
+   "success": 0.2625,
+   "id_cal": 0.18227654880486086
+  },
+  "put the wine bottle on top of the cabinet": {
+   "success": 0.375,
+   "id_cal": 0.1588651759471543
+  },
+  "turn on the stove": {
+   "success": 0.6625,
+   "id_cal": 0.13932442907987225
+  }
+ }
+}

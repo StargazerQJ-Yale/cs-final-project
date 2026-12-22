@@ -88,14 +88,17 @@ python src/evaluate.py --planner results/planner_loglik_fold?.npz --vla base=res
     --out results/metrics_cv.json
 
 # 6. LIBERO-90 transfer: src/regen_libero90.py (cluster), src/prepare_libero90.py, src/planner.py --scene,
-#    cluster/libero90.slurm, src/bc.py and src/evaluate.py with --data data/processed/libero90_<scene>.npz
+#    cluster/libero90.slurm, cluster/libero90_c.slurm (C1/C2 scores), cluster/libero90_post.slurm (BC + metrics)
 
 # 7. Assistance in the simulator
 python src/assist.py plan ...       # which rollouts to run (see the docstring)
 #    cluster/assist.slurm runs src/assist_sim.py
 python src/assist.py analyze        # -> results/assist/summary.json
 
-# 8. Figures
+# 8. Policy vs inference: eight C1/C2 checkpoints as the policy (cluster/eval_policy.slurm, src/assist_sim.py)
+python src/policy_corr.py --metrics results/metrics_policy.json --rollouts results/policy_eval --out figures
+
+# 9. Figures (PDF + PNG, drawn at the printed size in the report's font)
 python src/figures.py --metrics results/metrics_test_bc.json --assist results/assist/summary.json --out figures \
     --l90 "results/metrics_libero90_*_bc.json"
 ```
