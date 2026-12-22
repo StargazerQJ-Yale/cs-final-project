@@ -188,7 +188,7 @@ def main():
         for ax in (a1, a2):
             ax.axvline(0.5, color=MUTED, lw=.6)
             ax.set_xlim(-0.5, len(beds) - 0.5)
-        a2.set_xticks(range(len(beds)), [b[0] for b in beds])
+        a2.set_xticks(range(len(beds)), [b[0] for b in beds], fontsize=7.5 if len(beds) > 6 else 8)
         a2.tick_params(axis="x", length=0)
         a1.set_ylim(0, 1.05)
         title(a1, "(a) Which task? Accuracy after the whole demo")

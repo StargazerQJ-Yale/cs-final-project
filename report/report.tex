@@ -36,10 +36,10 @@ OpenVLA (a 7B vision-language-action model), and a small behaviour-cloning (BC) 
   \item A two-layer BC network trained on the same demos, from the scene state and in under a minute on a laptop CPU,
         gets nearly all of this. It is sure of the task after 6\% of a demo and comes within 0.3--0.4 nats of
         fine-tuned OpenVLA. The gain comes from learning from in-domain demos, not from the VLA's pretraining.
-  \item On three LIBERO-90 scenes with new instructions, fine-tuned OpenVLA has no data from those scenes. It still
-        predicts motion better than the planner, but identifies the task near chance (20--37\%). The planner, with a
-        hand-written plan per task and waypoints fitted on each scene's demos, stays at 93--100\%. BC trained on each
-        scene's demos reaches 85--100\%.
+  \item On seven LIBERO-90 scenes with new instructions, fine-tuned OpenVLA has no data from those scenes. It still
+        predicts motion better than the planner in 13 of 14 model--scene pairs, but identifies the task far less often
+        (20--54\%, against chance of 14--25\%). The planner, with a hand-written plan per task and waypoints fitted on
+        each scene's demos, reaches 83--100\%. BC trained on each scene's demos reaches 85--100\%.
   \item In the LIBERO simulator, a robot takes over once the calibrated posterior reaches 0.9. With fine-tuned OpenVLA it
         does so after 12\% of a demo, and the task gets done 79\% of the time. With the planner it waits for 59\% of the
         demo and succeeds 49\% of the time. Mid-task handovers fail even when the robot is told the true task.
@@ -120,7 +120,7 @@ early identification must come from the operator's actions.
         Every demo is then held out exactly once.
 \end{itemize}
 
-\paragraph{Second test bed: LIBERO-90.} To test transfer, we re-rendered three LIBERO-90 scenes with OpenVLA's
+\paragraph{Second test bed: LIBERO-90.} To test transfer, we re-rendered seven LIBERO-90 scenes with OpenVLA's
 procedure. Each has its own objects, instructions, and tasks that share a start state (Table~\ref{tab:l90data}).
 
 \begin{table}[h]
@@ -131,17 +131,23 @@ procedure. Each has its own objects, instructions, and tasks that share a start 
 \toprule
 Scene & Tasks & Demos kept & Test demos & First-step 1-NN / chance \\
 \midrule
+KITCHEN\_SCENE2      & 7 & 318 & 70 & 0.18 / 0.15 \\
 KITCHEN\_SCENE4      & 6 & 251 & 60 & 0.20 / 0.19 \\
+KITCHEN\_SCENE9      & 6 & 259 & 60 & 0.34 / 0.19 \\
 KITCHEN\_SCENE10     & 6 & 282 & 60 & 0.16 / 0.18 \\
 LIVING\_ROOM\_SCENE2 & 4 & 171 & 40 & 0.39 / 0.29 \\
+LIVING\_ROOM\_SCENE3 & 5 & 236 & 50 & 0.26 / 0.21 \\
+STUDY\_SCENE3        & 5 & 189 & 50 & 0.32 / 0.24 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 In LIVING\_ROOM\_SCENE2, every replay of a fifth task (butter into the basket) failed, so that task is left out for every
-model. The Goal-only fine-tune (C1, below) has seen none of these scenes. The co-trained one (C2) saw KITCHEN\_SCENE4
-and LIVING\_ROOM\_SCENE2 in LIBERO-10, but only with longer two-step instructions, such as ``put the black bowl in the
-bottom drawer of the cabinet and close it''. KITCHEN\_SCENE10 is new to both.
+model. In KITCHEN\_SCENE9 and STUDY\_SCENE3 the first step alone finds the task somewhat more often than chance, so
+their start states give a small hint. The Goal-only fine-tune (C1, below) has seen none of these scenes. The
+co-trained one (C2) saw KITCHEN\_SCENE4 and LIVING\_ROOM\_SCENE2 in LIBERO-10, but only with longer two-step
+instructions, such as ``put the black bowl in the bottom drawer of the cabinet and close it''. The other five scenes are
+new to both, though LIBERO-10 has a similar task, a book into a caddy, in another study scene.
 
 % ======================================================================
 \section{Models}
@@ -164,8 +170,8 @@ near the waypoint.
 \begin{itemize}
   \item \textbf{Phases.} Each task is a hand-written sequence of 2--4 phases, such as ``reach the bowl'', then ``carry
         it to the plate''. A phase ends at a scene event: an object or a drawer moves 1\,cm, a drawer is 12\,cm open, or
-        the knob turns 0.05\,rad. In LIVING\_ROOM\_SCENE2 the event is a 2\,cm lift, because tall boxes settle by more
-        than 1\,cm in the first steps. Under each candidate task, the observer reads the active phase off these events
+        the knob turns 0.05\,rad. In the living-room and study scenes the event is a 2\,cm lift instead; in
+        LIVING\_ROOM\_SCENE2, tall boxes settle by more than 1\,cm in the first steps. Under each candidate task, the observer reads the active phase off these events
         in the observed scene.
   \item \textbf{Waypoints.} A phase's waypoint is the mean end-effector position at its ending event over the training
         demos; for the last phase, at the end of the demo. It is stored relative to the starting position of the object
@@ -383,15 +389,15 @@ distinction matters.
 % ======================================================================
 \section{Results: transfer to new scenes and instructions}
 
-On three LIBERO-90 scenes, fine-tuned OpenVLA still explains human motion better than the planner, but identifies the
-task near chance. The two models that do identify the new tasks, the planner and BC, both use each scene's training
+On seven LIBERO-90 scenes, fine-tuned OpenVLA still explains human motion better than the planner in all but one case,
+but identifies the task far less often. The two models that do identify the new tasks, the planner and BC, both use each scene's training
 demos (Figure~\ref{fig:transfer}, Table~\ref{tab:transfer}).
 
 \begin{figure}[t]
 \centering
 \includegraphics{transfer_libero90.pdf}
 \caption{(a) Final accuracy and (b) log evidence of the human translations above a uniform guess, on the
-LIBERO-Goal test demos and three LIBERO-90 scenes. Dotted segments: chance. OpenVLA C1 and C2 have no LIBERO-90 data;
+LIBERO-Goal test demos and seven LIBERO-90 scenes. Dotted segments: chance. OpenVLA C1 and C2 have no LIBERO-90 data;
 the planner and BC use each scene's training demos.}
 \label{fig:transfer}
 \end{figure}
@@ -406,41 +412,53 @@ parentheses for the planner and BC. Bottom: log evidence of the translations, na
 Scene & Chance & Planner & C1 & C2 & BC & B \\
 \midrule
 \multicolumn{7}{l}{\emph{Final accuracy}} \\
+KITCHEN\_SCENE2      & 0.14 & 1.00 (0.36) & 0.36 & 0.40 & 0.94 (0.13) & 0.13 \\
 KITCHEN\_SCENE4      & 0.17 & 0.93 (0.59) & 0.37 & 0.35 & 1.00 (0.05) & 0.20 \\
+KITCHEN\_SCENE9      & 0.17 & 0.83 (0.60) & 0.32 & 0.32 & 1.00 (0.12) & 0.18 \\
 KITCHEN\_SCENE10     & 0.17 & 1.00 (0.36) & 0.20 & 0.28 & 1.00 (0.07) & 0.23 \\
 LIVING\_ROOM\_SCENE2 & 0.25 & 1.00 (0.20) & 0.20 & 0.33 & 0.85 (0.06) & 0.23 \\
+LIVING\_ROOM\_SCENE3 & 0.20 & 1.00 (0.25) & 0.22 & 0.26 & 0.94 (0.09) & 0.14 \\
+STUDY\_SCENE3        & 0.20 & 1.00 (0.45) & 0.30 & 0.54 & 0.90 (0.15) & 0.34 \\
 \midrule
 \multicolumn{7}{l}{\emph{Log evidence}} \\
+KITCHEN\_SCENE2      & & $-15.64$ & $-14.44$ & $-14.32$ & $-12.94$ & $-16.56$ \\
 KITCHEN\_SCENE4      & & $-15.19$ & $-14.56$ & $-14.48$ & $-12.66$ & $-16.43$ \\
+KITCHEN\_SCENE9      & & $-15.26$ & $-14.49$ & $-14.78$ & $-12.27$ & $-16.49$ \\
 KITCHEN\_SCENE10     & & $-16.12$ & $-15.40$ & $-15.40$ & $-12.78$ & $-16.69$ \\
 LIVING\_ROOM\_SCENE2 & & $-15.71$ & $-15.03$ & $-13.71$ & $-12.60$ & $-16.47$ \\
+LIVING\_ROOM\_SCENE3 & & $-15.85$ & $-15.03$ & $-14.04$ & $-12.36$ & $-16.50$ \\
+STUDY\_SCENE3        & & $-15.54$ & $-15.63$ & $-15.27$ & $-12.60$ & $-16.62$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{The planner identifies the new tasks.} It ends on the right task in 93\%, 100\% and 100\% of test demos,
-        and is sure from 0.59, 0.36 and 0.20 of the demo. Its plans were written by hand for the new tasks, and its
+  \item \textbf{The planner identifies the new tasks.} It ends on the right task in 83--100\% of test demos (100\% in
+        five of the seven scenes) and is sure from 0.20--0.60 of the demo. Its plans were written by hand for the new tasks, and its
         waypoints and parameters refitted on each scene's training demos.
-  \item \textbf{Fine-tuned OpenVLA does not.} C1 and C2 end right in 20--37\% of demos, against chance of 17--25\%. They
-        see no LIBERO-90 data; $\tau$ comes from the Goal validation demos. Reading the new instruction is not enough.
-  \item \textbf{Yet it still predicts motion better.} C1 and C2 beat the planner's evidence in every scene: by 0.6--0.7
-        nats per step in the kitchens and by 0.7--2.0 in the living room. They win 77--100\% of the demos. C2's largest
-        gain is in LIVING\_ROOM\_SCENE2, a scene it saw in LIBERO-10.
+  \item \textbf{Fine-tuned OpenVLA mostly does not.} C1 and C2 end right in 20--54\% of demos, against chance of
+        14--25\%. They see no LIBERO-90 data; $\tau$ comes from the Goal validation demos. Reading the new instruction
+        is not enough. The best case, C2 at 54\% in STUDY\_SCENE3, is in a scene whose start state hints at the task
+        (B reaches 34\% there) and whose book-into-caddy tasks resemble one in LIBERO-10.
+  \item \textbf{Yet it still predicts motion better.} C1 and C2 beat the planner's evidence by 0.5--1.3 nats per step
+        in the kitchens and by 0.7--2.0 in the living rooms, and win 68--100\% of those demos. C2's largest gains are in
+        the two living rooms (2.0 and 1.8), one of which it never saw. The exception is STUDY\_SCENE3, where C2 is only
+        0.27 nats ahead and C1 is 0.08 behind.
   \item \textbf{And it is confidently wrong.} A robot using C2 that commits at $P \geq 0.9$ would act within the first
-        3--4\% of a demo and be right 22--33\% of the time.
-  \item \textbf{BC, trained on each scene's demos, does both.} It ends right in 100\%, 100\% and 85\% of demos and is sure
-        after 5--7\% of a demo, against 20--59\% for the planner. It beats the planner's evidence by 2.5--3.3 nats per
-        step in every scene and every demo. Its weak spot is LIVING\_ROOM\_SCENE2, where 15\% of demos end on the wrong
+        3--7\% of a demo and be right 17--36\% of the time.
+  \item \textbf{BC, trained on each scene's demos, does both.} It ends right in 85--100\% of demos and is sure after
+        5--15\% of a demo, against 20--60\% for the planner. It beats the planner's evidence by 2.5--3.5 nats per step
+        in every scene and every demo. Its weak spot is LIVING\_ROOM\_SCENE2, where 15\% of demos end on the wrong
         task.
-  \item \textbf{B stays at chance:} 20--23\% final accuracy and evidence at the uniform level.
+  \item \textbf{B stays near chance:} 13--34\% final accuracy, the top value in STUDY\_SCENE3, and evidence at the
+        uniform level.
 \end{itemize}
 
-Our reading: fine-tuned OpenVLA has learned how these operators move the arm in general, and that carries over to new
-scenes. It has not learned to map a new instruction to where the arm should go, even though it reads the instruction.
+Our reading: fine-tuned OpenVLA has learned how these operators move the arm in general, and that carries over to
+most new scenes. It has not learned to map a new instruction to where the arm should go, even though it reads the instruction.
 Identifying new tasks took task-specific data or structure: the planner used a hand-written plan and the scene's demos,
 BC the scene's demos alone. With the same demos, BC is sure much sooner than the planner; the planner ends right more
-often in one scene, and its plans make its inferences interpretable.
+often in four scenes and BC in two, and the planner's plans make its inferences interpretable.
 
 % ======================================================================
 \section{Results: assistance in the LIBERO simulator}
@@ -646,14 +664,14 @@ of C2 from 79\% to 59\%, and the planner's from 49\% to 24\%.
         test split.
   \item \textbf{Partial action space.} Evidence covers translation and the gripper only; rotation is not scored, and 8\%
         of steps are left out.
-  \item \textbf{Small second test bed.} Three LIBERO-90 scenes with 40--60 test demos each.
+  \item \textbf{Small second test bed.} Seven LIBERO-90 scenes with 40--70 test demos each.
   \item \textbf{A small, fixed set of goals.} Enumerating 4--10 tasks keeps inference exact. Open-ended goals, such as
         any instruction or any target position, would need sampling, and with OpenVLA each sample would cost one
         forward pass per step.
   \item \textbf{Checkpoint choice.} Validation picked the earliest checkpoint saved, so we ran a finer sweep. Its
         validation optimum is earlier still: step 200 for C1 and step 500 for C2. With those checkpoints the
         LIBERO-Goal results barely move: $P \geq 0.9$ from 0.043 and 0.061 of a demo, evidence $-12.24$ and $-12.34$
-        nats per step. On LIBERO-90 the conclusions hold. Final accuracy is 0.05--0.43 for C1 and 0.25--0.58 for C2,
+        nats per step. On the first three LIBERO-90 scenes the conclusions hold. Final accuracy is 0.05--0.43 for C1 and 0.25--0.58 for C2,
         against the planner's 0.93--1.00, and both still beat the planner on evidence in every scene. The one notable
         change is C2 on KITCHEN\_SCENE4, a scene it saw in LIBERO-10, which rises from 0.35 to 0.58. The tables keep the
         original checkpoints, which the assistance rollouts used.
