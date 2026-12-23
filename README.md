@@ -11,7 +11,7 @@ P(action | state, task). We compare:
   B = base OpenVLA-7B, C1 = our LoRA fine-tune on the training demos, C2 = C1 co-trained with LIBERO-Spatial/Object/10;
 - a behaviour-cloning (BC) baseline: a 2-layer MLP on the scene state, trained only on the demos.
 
-The write-up is [report/report.tex](report/report.tex). To compile it, upload the `report/` folder to Overleaf.
+The write-up is on Overleaf; the figures it uses are in [report/figures/](report/figures/).
 
 ## Main results (100 held-out LIBERO-Goal demos)
 
@@ -32,7 +32,7 @@ cluster/    Slurm jobs and environment setup for the GPU steps (Yale Misha)
 results/    metrics_*.json from src/evaluate.py, checkpoint choices (*_select.txt),
             assist/ simulator rollouts (rollouts_*.jsonl), their plan and summary
 figures/    figures from src/figures.py
-report/     LaTeX report and the figures it uses
+report/     figures used in the write-up
 data/processed/ft_split*.json   which demos each fine-tune trained and validated on
 PLAN.md     working notes and decisions, in the order they were made
 ```

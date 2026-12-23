@@ -46,8 +46,8 @@ def setup():
         "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.facecolor": "white"})
 
 
-def title(ax, text):
-    ax.set_title(text, loc="left", fontsize=9, pad=7)
+def title(ax, text, size=9):
+    ax.set_title(text, loc="left", fontsize=size, pad=7)
 
 
 def save(fig, out, name):
@@ -198,6 +198,56 @@ def main():
         fig.legend(*a1.get_legend_handles_labels(), loc="upper center", ncol=3, bbox_to_anchor=(0.53, 1.0),
                    handletextpad=.2, columnspacing=2.0)
         save(fig, args.out, "transfer_libero90")
+
+        # 6. one row for the two-page report: (a) posterior on LIBERO-Goal, (b) accuracy and (c) evidence on LIBERO-90,
+        # one dot per scene, LIBERO-Goal as an open circle
+        l90 = [json.load(open(f)) for _, f in beds[1:]]
+        names = {"planner": "Planner", "base_taufit": "B", "cgoal_taufit": "C1", "ccot_taufit": "C2", "bc_taufit": "BC"}
+
+        def evid(mm, k):
+            ref = mm["ccot_taufit"]["evidence"]["translation"]
+            v = ref["planner_per_step"] if k == "planner" else mm[k]["evidence"]["translation"]["vla_per_step"]
+            return v - ref["uniform_bins_per_step"]
+
+        plt.rcParams.update({"axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5})
+        fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.25), gridspec_kw={"width_ratios": [1.3, 1, 1]})
+        fig.subplots_adjust(left=.06, right=.99, bottom=.19, top=.89, wspace=.33)
+        ax = axes[0]
+        for k in shown:
+            label, c, ls = MODELS[k]
+            ax.plot(fr, m[k]["p_true_vs_frac"], color=c, ls=ls, lw=1.2, label=label.replace("OpenVLA-", ""))
+        ax.axhline(0.1, color=MUTED, lw=.7, ls=":")
+        ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.13), fontsize=7, handlelength=1.5, labelspacing=.3)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1.03)
+        ax.set_xlabel("Fraction of the demo observed")
+        ax.set_ylabel("Posterior on the true task")
+        title(ax, "(a) LIBERO-Goal: posterior", 8.5)
+        jit = np.linspace(-0.06, 0.3, len(l90))  # scene dots right of the LIBERO-Goal circle at q - 0.25
+        for ax, val, head, ylab in [
+                (axes[1], lambda mm, k: mm[k]["final_acc"], "(b) LIBERO-90: accuracy", "Final accuracy"),
+                (axes[2], evid, "(c) LIBERO-90: log evidence", "Nats/step above uniform")]:
+            for q, k in enumerate(names):
+                c = MODELS[k][1]
+                ax.plot(q + jit, [val(r["models"], k) for r in l90], "o", color=c, ms=3.2)
+                ax.plot([q - 0.25], [val(m, k)], "o", mfc="white", mec=c, mew=1.1, ms=5)
+            ax.set_xticks(range(len(names)), names.values())
+            ax.tick_params(axis="x", length=0)
+            ax.set_xlim(-0.55, len(names) - 0.45)
+            ax.set_ylabel(ylab)
+            title(ax, head, 8.5)
+        chance = [1 / len(r["tasks"]) for r in l90]
+        axes[1].axhspan(min(chance), max(chance), color="#E6E8EA", lw=0, zorder=0)
+        axes[1].text(len(names) - 0.45, max(chance) + 0.015, "chance", fontsize=7, color=MUTED, ha="right", va="bottom")
+        axes[1].set_ylim(0, 1.05)
+        axes[2].axhline(0, color=MUTED, lw=.7, ls=":")
+        from matplotlib.lines import Line2D
+        axes[1].legend([Line2D([], [], ls="", marker="o", mfc="white", mec=MUTED, mew=1.1, ms=5),
+                        Line2D([], [], ls="", marker="o", color=MUTED, ms=3.2)],
+                       ["LIBERO-Goal", f"{len(l90)} LIBERO-90 scenes"], loc="center", bbox_to_anchor=(0.5, 0.7),
+                       fontsize=7, handletextpad=.3)
+        save(fig, args.out, "summary_compact")
+        setup()
 
 
 if __name__ == "__main__":
