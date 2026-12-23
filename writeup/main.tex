@@ -1,5 +1,6 @@
 \documentclass[10pt]{article}
 
+
 % Layout & typography
 \usepackage[margin=0.68in]{geometry}
 \usepackage[T1]{fontenc}
@@ -9,6 +10,7 @@
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage[skip=4pt]{parskip}
+
 
 % Math, tables, figures, lists, links
 \usepackage{amsmath,amssymb}
@@ -20,8 +22,10 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 
+
 % Allow literal Unicode multiplication sign without altering text
 \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+
 
 % Clean section & paragraph styling
 \definecolor{accent}{HTML}{1F4E79}
@@ -32,98 +36,142 @@
 \titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0em}{}[\;\;]
 \titlespacing*{\paragraph}{0pt}{5pt}{0.4em}
 
+
 % Clean list spacing
 \setlist[enumerate]{itemsep=1.5pt, topsep=2pt, leftmargin=*}
 \setlist[itemize]{itemsep=1.5pt, topsep=2pt, leftmargin=*}
 
+
 % Clean title block
 \makeatletter
 \renewcommand{\maketitle}{%
-  \begin{center}
-    {\Large\bfseries \@title \par}
-    \vspace{3pt}
-    {\small \@author \quad\par}
-    \vspace{4pt}
-    \noindent\rule{\linewidth}{0.7pt}
-  \end{center}
-  \vspace{2pt}
+ \begin{center}
+   {\Large\bfseries \@title \par}
+   \vspace{3pt}
+   {\small \@author \quad\par}
+   \vspace{4pt}
+   \noindent\rule{\linewidth}{0.7pt}
+ \end{center}
+ \vspace{2pt}
 }
 \makeatother
+
 
 \title{Probabilistic Programming Final Project}
 \author{Quinten Jin, Grant Sutherland, Govind Velamoor}
 
+
 \begin{document}
+
 
 \maketitle
 
+
 \section{Summary and Background}
 
-Recently, there has been work on enabling robotic systems to be more helpful by inferring the intent of the operator. In this project, we use OpenVLA, a popular open-weight Vision-Language-Action model, as a Bayesian likelihood model by using teacher forcing to, at each step, update our posterior about what the human operator's intentions are. We evaluate on LIBERO-Goal, a simulated dataset in which many tasks can be accomplished from identical starting setups. We make the following contributions.
+
+
+
+Recently, there has been work on enabling robotic systems to be more helpful by inferring the intent of the operator. Vision-Language Action (VLA) models are typically used in robotics to parse text alongside a visual state and output the next action to take given a goal. In this project, we use OpenVLA, a popular open-weight VLA model, as a Bayesian likelihood model by using teacher forcing to, at each step, update our posterior about what the human operator's intentions are. We evaluate on LIBERO-Goal, a simulated dataset in which many tasks can be accomplished from identical starting setups. We make the following contributions.
+
+
+
 
 \begin{enumerate}
-    \item We show that, given in-distribution post-training, OpenVLA acts as a suitable goal-inference engine; however, the base pretrained model does not.
-    \item We show that fine-tuned OpenVLA does not generalize goal inference to unseen tasks, even though it still predicts the operator's motion better than a classical goal-directed planner baseline.
+  \item We show that, given in-distribution post-training, OpenVLA acts as a suitable goal-inference engine; however, the base pretrained model does not.
+  \item We show that fine-tuned OpenVLA does not generalize goal inference to unseen tasks, even though it still predicts the operator's motion better than a classical goal-directed planner baseline.
 \end{enumerate}
+
+
+
 
 \section{Previous Work}
 Inferring an actor's goals by using an existing model of rational behavior (in our case, OpenVLA) was initially conceived by Baker et al. as Bayesian Inverse Planning~\cite{baker2009action}. In this framework, an observer scores how likely the current actions are, conditioned on a specific goal, and uses Bayes' rule to update a probability distribution over what the actor intends. Previous work has applied this Bayesian inference for applications to assistive teleoperation. One such example is policy blending~\cite{dragan2013policy}, which combines inputs from a human-controlled joystick and an autonomous controller, with input from the latter increasing with confidence in the target goal. Another technique, called hindsight optimization~\cite{javdani2015shared}, acts similarly, except that it uses the full inferred goal distribution. However, both of these methods use Maximum Entropy Inverse Optimal Control, which requires hand-specified cost functions and known object positions. Here we evaluate whether modern vision-language-action models like OpenVLA~\cite{kim2024openvla} can directly serve as the Bayesian action likelihood model from raw camera frames and English instructions, and generalize to unseen tasks on manipulation benchmarks such as LIBERO~\cite{liu2023libero}.
 
 
+
+
+
+
+
+
 \section{Methods}
 
+
+
+
 \paragraph{OpenVLA and variants}
-OpenVLA maps a 224×224 camera frame and English instruction to 7 autoregressive action tokens (one for each dimension of X, Y, Z, roll, pitch, yaw, and gripper width), each discretized into 256 bins. OpenVLA does not natively provide probabilities for each action, so we use teacher forcing. We provide the English text prompt ``In: What action should the robot take to \{task\}? Out:'' and provide of the action from the human one token at a time; thus, by looking at the logits in the Llama language head following softmax but before argmax, we can determine the probability of that token being chosen. We can therefore determine
+OpenVLA maps a 224×224 camera frame and English instruction to 7 autoregressive action tokens (one for each dimension of X, Y, Z, roll, pitch, yaw, and gripper width), each discretized into 256 bins. OpenVLA does not natively provide probabilities for each action, so we use teacher forcing. We provide the English text prompt ``In: What action should the robot take to \{task\}? Out:'' and provide the human's action one token at a time; thus, by looking at the logits in the Llama language head following softmax but before argmax, we can determine the probability of that token being chosen. We can therefore determine
 \[
-    \log\left(P(a_t | o_t, g)\right) = \sum_{k=1}^7 \log \text{softmax} (z_k / \tau) [\text{bin}_k(a_t)]
+   \log\left(P(a_t | o_t, g)\right) = \sum_{k=1}^7 \log \text{softmax} (z_k / \tau) [\text{bin}_k(a_t)]
 \]
-where $a_t$ and $o_t$ are the human action and frame observation at timestep $t$, $g$ is the specific task, $z_k$ is the logit vector for the $k$th dimension of the prediction, and $[\text{bin}_k(a_t)]$ is the bin index corresponding to the human's actual action in dimension $k$. $\tau$ is a temperature parameter that is tuned based on a validation set. 
+where $a_t$ and $o_t$ are the human action and frame observation at timestep $t$, $g$ is the specific task, $z_k$ is the logit vector for the $k$th dimension of the prediction, and $[\text{bin}_k(a_t)]$ is the bin index corresponding to the human's actual action in dimension $k$. $\tau$ is a temperature parameter that is tuned based on a validation set.
+
 
 We evaluated four variants of this OpenVLA method.
 \begin{enumerate}[align=left, labelwidth=1.8em, leftmargin=2.4em]
-    \item[\textbf{A}] The official openvla-7b-finetuned-libero-goal checkpoint, trained on the entire LIBERO-Goal dataset (including our test set). This variant acts as a reasonable upper limit for performance.
-    \item[\textbf{B}] The official base openvla-7b, not trained on any LIBERO-Goal episodes.
-    \item[\textbf{C1}] openvla-7b fine-tuned on our LIBERO-Goal training split (test and validation demonstrations held out).
-    \item[\textbf{C2}] openvla-7b fine-tuned on the same split, in addition to 1,265 demonstrations from LIBERO-Spatial, -Object, and -10.
+   \item[\textbf{A}] The official openvla-7b-finetuned-libero-goal checkpoint, trained on the entire LIBERO-Goal dataset (including our test set). This variant acts as a reasonable upper limit for performance.
+   \item[\textbf{B}] The official base openvla-7b, not trained on any LIBERO-Goal episodes.
+   \item[\textbf{C1}] openvla-7b fine-tuned on our LIBERO-Goal training split (test and validation demonstrations held out).
+   \item[\textbf{C2}] openvla-7b fine-tuned on the same split, in addition to 1,265 demonstrations from LIBERO-Spatial, -Object, and -10.
 \end{enumerate}
+
+
 
 
 \paragraph{Behavior Cloning Baseline}
 To test whether fine-tuned OpenVLA's performance comes from its pretraining or from our fine-tuning, we trained a small behavior cloning (\textbf{BC}) baseline on the same LIBERO-Goal demonstrations as \textbf{C1}. Unlike OpenVLA, \textbf{BC} uses neither camera frames nor text. Rather, it is a two-layer MLP with 256 ReLU units per layer that takes the exact scene state from the simulator concatenated with the task ID. It predicts logits over an identical action representation to OpenVLA (256 bins for all 7 action dimensions), allowing us to score observed human actions with the same Bayesian posterior update and temperature calibration as the above method.
 
+
 \paragraph{Noisy goal-directed planner}
 As a classical baseline, we build a simple model of a rational human operator that breaks each task into a short, hand-written sequence of subgoals (for example, first reach the bowl, then move it to the stove) and uses the simulator state to track which subgoal the operator is currently on. At each step, the model assumes the operator is generally trying to move toward the current subgoal and open or close the gripper at the right moment, while allowing for realistic human imprecision and occasional mistakes fitted from the training demonstrations.
 
+
 \begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{summary_compact.pdf}
-  \caption{(a) Mean posterior on the true task over 100 held-out LIBERO-Goal demonstrations. (b) Final goal accuracy and
-  (c) log evidence of the human translations above a uniform guess on seven unseen LIBERO-90 scenes. Each dot is one
-  scene; the open circle is LIBERO-Goal. Shaded band: chance.}
-  \label{fig:results}
+ \centering
+ \includegraphics[width=\linewidth]{summary_compact.pdf}
+ \caption{(a) Mean posterior on the true task over 100 held-out LIBERO-Goal demonstrations. (b) Final goal accuracy and
+ (c) log evidence of the human translations above a uniform guess on seven unseen LIBERO-90 scenes. Each dot is one
+ scene; the open circle is LIBERO-Goal. Shaded band: chance.}
+ \label{fig:results}
 \end{figure}
 
+
 \paragraph{In-distribution goal inference}
-On 100 held-out LIBERO-Goal test demonstrations (Figure~\ref{fig:results}a), the base OpenVLA model (\textbf{B}) fails to infer the operator's goal, reaching only 19\% accuracy by the end of the episode. However, our fine-tuned models (\textbf{C1} and \textbf{C2}) reach 100\% accuracy and reach $P(\text{true task}) \ge 0.9$ after only 4--5\% of a demo, versus 41\% for the planner. However, our lightweight \textbf{BC} baseline trained on the same demonstrations also reaches 100\% accuracy and $P(\text{true task}) \ge 0.9$ after 6\% of the episode. This likely means that inference capability comes from seeing in-distribution examples rather than from the substantial pretraining within OpenVLA. 
+On 100 held-out LIBERO-Goal test demonstrations (Figure~\ref{fig:results}a), the base OpenVLA model (\textbf{B}) fails to infer the operator's goal, reaching only 19\% accuracy by the end of the episode. However, our fine-tuned models (\textbf{C1} and \textbf{C2}) reach 100\% accuracy and reach $P(\text{true task}) \ge 0.9$ after only 4--5\% of a demo, versus 41\% for the planner. However, our lightweight \textbf{BC} baseline trained on the same demonstrations also reaches 100\% accuracy and $P(\text{true task}) \ge 0.9$ after 6\% of the episode. This likely means that inference capability comes from seeing in-distribution examples rather than from the substantial pretraining within OpenVLA.
+
 
 \paragraph{Out-of-distribution goal inference}
-On 39 tasks over seven unseen LIBERO-90 scenes (Figure~\ref{fig:results}b--c), \textbf{C1} and \textbf{C2} predict motion better than the planner in 13 of 14 cases, yet their zero-shot goal accuracy drops to 20--54\% (chance: 14--25\%). As a control to verify that these tasks are identifiable from actions when scene-specific information is available, refitting the planner (83--100\%) or training \textbf{BC} on each scene's demonstrations (85--100\%) recovers high accuracy, showing that OpenVLA's language conditioning cannot yet replace task-specific demonstrations or structure. 
+On 39 tasks over seven unseen LIBERO-90 scenes (Figure~\ref{fig:results}b--c), \textbf{C1} and \textbf{C2} predict motion better than the planner in 13 of 14 cases, yet their zero-shot goal accuracy drops to 20--54\% (chance: 14--25\%). As a control to verify that these tasks are identifiable from actions when scene-specific information is available, refitting the planner (83--100\%) or training \textbf{BC} on each scene's demonstrations (85--100\%) recovers high accuracy, showing that OpenVLA's language conditioning cannot yet replace task-specific demonstrations or structure.
+
 
 \section{Conclusion and Limitations}
+
 
 \paragraph{Conclusion}
 Given in-distribution demonstrations, a fine-tuned OpenVLA model can be used as a fast and effective Bayesian goal-inference mechanism. We find that off-the-shelf pretraining does not work, a simple behavior cloning model sustains most of the performance of the fine-tuned OpenVLA model from in-distribution demonstrations, and fine-tuned OpenVLA cannot generalize goal inference to unseen instructions even though it is able to predict motion.
 
-\paragraph{Limitations}
-First, both \textbf{BC} and the planner read exact object and joint positions directly from the simulator, whereas OpenVLA works solely from raw camera frames, so future work should evaluate an image-based behavior cloning baseline. Second, LIBERO demonstrations are collected from a small set of operators, so the fine-tuned models may be taking advantage of operator habits from particular people for prediction. 
 
-\section{AI disclosure statement}
-We used coding agents to run experiments, write code, and format (not write) this report. 
+\paragraph{Limitations}
+First, both \textbf{BC} and the planner read exact object and joint positions directly from the simulator, whereas OpenVLA works solely from raw camera frames, so future work should evaluate an image-based behavior cloning baseline. Second, LIBERO demonstrations are collected from a small set of operators, so the fine-tuned models may be taking advantage of operator habits from particular people for prediction. Future work should investigate why zero-shot goal inference fails, and how to leverage that analysis into better posterior inference.
+
 
 \section{Contributions statement}
+Quinten Jin performed the large majority of the implementation of the project. Govind Velamoor performed analysis on the results and co-authored the write-up. Grant Sutherland co-authored the write-up and cleaned up the codebase.
+
+
+\section{AI disclosure statement}
+We used Claude Code to run experiments, write code, and format (not write) this report. We checked output by reading through the diffs and codebase after the agent implemented it, as well as reading the logs of experiments.
+
+
+
+
+
 
 {\small
 \bibliographystyle{abbrv}
 \bibliography{references}
 }
 \end{document}
+
+
